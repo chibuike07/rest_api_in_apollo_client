@@ -26,12 +26,12 @@
 .app-header h1 {
   color: #333;
   margin-bottom: 10px;
-  font-size: 2rem;
+  font-size: clamp(1.25rem, 5vw, 2rem);
 }
 
 .app-header p {
   color: #666;
-  font-size: 1.1rem;
+  font-size: clamp(0.875rem, 3vw, 1.1rem);
 }
 
 .tabs {
@@ -41,6 +41,7 @@
   padding: 20px;
   background: rgba(255, 255, 255, 0.95);
   border-bottom: 2px solid #e0e0e0;
+  flex-wrap: wrap;
 }
 
 .tab {
@@ -53,6 +54,8 @@
   color: #667eea;
   cursor: pointer;
   transition: all 0.3s;
+  white-space: nowrap;
+  min-height: 44px;
 }
 
 .tab:hover {
@@ -122,29 +125,118 @@
   font-size: 14px;
 }
 
+/* Tablet and below */
 @media (max-width: 768px) {
-  .app-header h1 {
-    font-size: 1.5rem;
-  }
-
-  .app-header p {
-    font-size: 0.9rem;
+  .app-header {
+    padding: 20px 15px;
   }
 
   .tabs {
-    flex-direction: column;
+    padding: 15px;
+    gap: 8px;
   }
 
   .tab {
-    width: 100%;
+    padding: 10px 16px;
+    font-size: 14px;
   }
 
   .state-display {
     flex-direction: column;
+    gap: 10px;
   }
 
   .main-content {
     margin: 0 10px 10px;
+    padding: 20px;
+  }
+
+  .redux-state-info {
+    margin: 15px;
     padding: 15px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .app-header {
+    padding: 15px 10px;
+  }
+
+  .tabs {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .tab {
+    padding: 10px 12px;
+    font-size: 13px;
+    flex: 1 1 calc(50% - 6px);
+    min-width: 0;
+  }
+
+  .main-content {
+    margin: 0 8px 8px;
+    padding: 15px;
+  }
+
+  .redux-state-info {
+    margin: 10px;
+    padding: 12px;
+  }
+
+  .redux-state-info h3 {
+    font-size: 1rem;
+  }
+
+  .state-display > div {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+/* Small mobile devices (350px - 400px) */
+@media (max-width: 400px) {
+  .app-header {
+    padding: 12px 8px;
+  }
+
+  .app-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .app-header p {
+    font-size: 0.875rem;
+  }
+
+  .tabs {
+    padding: 8px;
+    gap: 5px;
+  }
+
+  .tab {
+    padding: 8px 10px;
+    font-size: 12px;
+    border-width: 1.5px;
+  }
+
+  .main-content {
+    margin: 0 5px 5px;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .redux-state-info {
+    margin: 8px;
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .app-footer {
+    padding: 15px 10px;
+  }
+
+  .app-footer p {
+    font-size: 12px;
   }
 }

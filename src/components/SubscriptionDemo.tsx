@@ -41,6 +41,18 @@ const Container = styled.div`
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
+
+  @media (max-width: 768px) {
+    padding: 15px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px;
+  }
 `;
 
 const Header = styled.div`
@@ -50,11 +62,24 @@ const Header = styled.div`
   margin-bottom: 20px;
   padding-bottom: 15px;
   border-bottom: 2px solid #e0e0e0;
+  gap: 15px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+  }
 `;
 
 const Title = styled.h2`
   margin: 0;
   color: #333;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+
+  @media (max-width: 768px) {
+    text-align: center;
+  }
 `;
 
 const ConnectionStatus = styled.div`
@@ -64,8 +89,12 @@ const ConnectionStatus = styled.div`
   padding: 8px 16px;
   background: #f5f5f5;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: clamp(12px, 2.5vw, 14px);
   font-weight: 500;
+
+  @media (max-width: 480px) {
+    padding: 6px 12px;
+  }
 `;
 
 const StatusIndicator = styled.span<{ $isConnected: boolean }>`
@@ -83,12 +112,14 @@ const InfoSection = styled.div`
   p {
     margin: 0 0 10px 0;
     color: #1565c0;
+    font-size: clamp(0.813rem, 2.5vw, 0.938rem);
   }
 
   ul {
     margin: 10px 0 0 0;
     padding-left: 20px;
     color: #1976d2;
+    font-size: clamp(0.813rem, 2.5vw, 0.875rem);
   }
 
   li {
@@ -100,6 +131,18 @@ const InfoSection = styled.div`
     padding: 2px 6px;
     border-radius: 3px;
     font-size: 0.9em;
+    word-wrap: break-word;
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+    margin-bottom: 15px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px;
   }
 `;
 
@@ -110,11 +153,23 @@ const ErrorMessage = styled.div`
   border-radius: 8px;
   color: #c62828;
   margin-bottom: 20px;
+  font-size: clamp(0.813rem, 2.5vw, 0.875rem);
+  word-wrap: break-word;
 
   code {
     background: rgba(0, 0, 0, 0.1);
     padding: 2px 6px;
     border-radius: 3px;
+    word-wrap: break-word;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+    margin-bottom: 15px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px;
   }
 `;
 
@@ -126,6 +181,14 @@ const Controls = styled.div`
   padding: 15px;
   background: #fafafa;
   border-radius: 8px;
+  gap: 15px;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    padding: 12px;
+    margin-bottom: 15px;
+    gap: 10px;
+  }
 `;
 
 const ClearButton = styled.button`
@@ -137,16 +200,28 @@ const ClearButton = styled.button`
   cursor: pointer;
   font-weight: 600;
   transition: background 0.3s;
+  font-size: clamp(0.813rem, 2.5vw, 0.875rem);
+  white-space: nowrap;
+  min-height: 44px;
 
   &:hover {
     background: #d32f2f;
   }
+
+  @media (max-width: 480px) {
+    width: 100%;
+    padding: 10px 15px;
+  }
 `;
 
 const MessageCount = styled.span`
-  font-size: 14px;
+  font-size: clamp(0.813rem, 2.5vw, 0.875rem);
   color: #666;
   font-weight: 500;
+
+  @media (max-width: 480px) {
+    text-align: center;
+  }
 `;
 
 const MessagesContainer = styled.div`
@@ -157,6 +232,20 @@ const MessagesContainer = styled.div`
   padding: 15px;
   background: white;
   margin-bottom: 20px;
+
+  @media (max-width: 768px) {
+    max-height: 400px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+    margin-bottom: 15px;
+    max-height: 350px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px;
+  }
 `;
 
 const NoMessages = styled.div`
@@ -166,7 +255,11 @@ const NoMessages = styled.div`
 
   p {
     margin: 0;
-    font-size: 16px;
+    font-size: clamp(0.875rem, 3vw, 1rem);
+  }
+
+  @media (max-width: 480px) {
+    padding: 40px 15px;
   }
 `;
 
@@ -178,6 +271,15 @@ const MessageCard = styled.div`
   padding: 12px;
   margin-bottom: 10px;
   animation: ${slideIn} 0.3s ease-out;
+
+  @media (max-width: 480px) {
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 8px;
+  }
 `;
 
 const MessageHeader = styled.div`
@@ -185,8 +287,10 @@ const MessageHeader = styled.div`
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
-  font-size: 12px;
+  font-size: clamp(0.688rem, 2vw, 0.75rem);
   color: #666;
+  gap: 8px;
+  flex-wrap: wrap;
 `;
 
 const MessageId = styled.span`
@@ -194,22 +298,31 @@ const MessageId = styled.span`
   background: #e0e0e0;
   padding: 2px 8px;
   border-radius: 3px;
+  word-wrap: break-word;
+  font-size: clamp(0.625rem, 2vw, 0.688rem);
+
+  @media (max-width: 480px) {
+    padding: 2px 6px;
+  }
 `;
 
 const MessageTime = styled.span`
   color: #999;
+  font-size: clamp(0.625rem, 2vw, 0.688rem);
 `;
 
 const MessageContent = styled.div`
   color: #333;
-  font-size: 14px;
+  font-size: clamp(0.813rem, 2.5vw, 0.875rem);
   font-weight: 500;
+  word-wrap: break-word;
 `;
 
 const TodoDetails = styled.div`
   margin-top: 8px;
-  font-size: 0.9rem;
+  font-size: clamp(0.75rem, 2.3vw, 0.9rem);
   font-weight: normal;
+  word-wrap: break-word;
 `;
 
 const SubscriptionDemo: React.FC = () => {

@@ -29,17 +29,40 @@ const Container = styled.div`
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
+
+  @media (max-width: 768px) {
+    padding: 15px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px;
+  }
 `;
 
 const Title = styled.h2`
   color: #333;
   margin-bottom: 20px;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+
+  @media (max-width: 480px) {
+    margin-bottom: 15px;
+  }
 `;
 
 const SearchForm = styled.form`
   display: flex;
   gap: 10px;
   margin-bottom: 30px;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
 `;
 
 const SearchInput = styled.input`
@@ -50,9 +73,20 @@ const SearchInput = styled.input`
   border-radius: 8px;
   outline: none;
   transition: border-color 0.3s;
+  min-width: 0;
 
   &:focus {
     border-color: #1976d2;
+  }
+
+  @media (max-width: 480px) {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px 12px;
+    font-size: 13px;
   }
 `;
 
@@ -66,9 +100,22 @@ const SearchButton = styled.button<{ disabled?: boolean }>`
   border-radius: 8px;
   cursor: ${(props) => (props.disabled ? "not-allowed" : "pointer")};
   transition: background-color 0.3s;
+  white-space: nowrap;
+  min-height: 44px;
 
   &:hover:not(:disabled) {
     background-color: #1565c0;
+  }
+
+  @media (max-width: 480px) {
+    padding: 10px 20px;
+    font-size: 14px;
+    width: 100%;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px 15px;
+    font-size: 13px;
   }
 `;
 
@@ -79,6 +126,14 @@ const ErrorMessage = styled.div`
   border-radius: 8px;
   color: #c62828;
   margin-bottom: 20px;
+  font-size: 14px;
+  word-wrap: break-word;
+
+  @media (max-width: 480px) {
+    padding: 12px;
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
 `;
 
 const Loading = styled.div`
@@ -86,12 +141,27 @@ const Loading = styled.div`
   padding: 40px;
   font-size: 18px;
   color: #666;
+
+  @media (max-width: 480px) {
+    padding: 30px 15px;
+    font-size: 16px;
+  }
 `;
 
 const BooksGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 24px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
 `;
 
 const BookCard = styled.div`
@@ -106,6 +176,15 @@ const BookCard = styled.div`
     transform: translateY(-4px);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
   }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px;
+  }
 `;
 
 const BookImage = styled.img`
@@ -115,49 +194,66 @@ const BookImage = styled.img`
   border-radius: 8px;
   margin-bottom: 12px;
   background-color: #f5f5f5;
+
+  @media (max-width: 480px) {
+    height: 180px;
+  }
+
+  @media (max-width: 400px) {
+    height: 150px;
+  }
 `;
 
 const BookInfo = styled.div``;
 
 const BookTitle = styled.h3`
   margin: 0 0 8px 0;
-  font-size: 18px;
+  font-size: clamp(15px, 3.5vw, 18px);
   color: #333;
   line-height: 1.4;
+  word-wrap: break-word;
 `;
 
 const BookSubtitle = styled.p`
-  font-size: 14px;
+  font-size: clamp(12px, 3vw, 14px);
   color: #666;
   margin: 0 0 8px 0;
   font-style: italic;
+  word-wrap: break-word;
 `;
 
 const BookAuthors = styled.p`
-  font-size: 14px;
+  font-size: clamp(12px, 3vw, 14px);
   color: #1976d2;
   margin: 0 0 8px 0;
   font-weight: 500;
+  word-wrap: break-word;
 `;
 
 const BookDate = styled.p`
-  font-size: 13px;
+  font-size: clamp(11px, 2.8vw, 13px);
   color: #999;
   margin: 0 0 12px 0;
 `;
 
 const BookDescription = styled.p`
-  font-size: 14px;
+  font-size: clamp(12px, 3vw, 14px);
   color: #555;
   line-height: 1.6;
   margin: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 `;
 
 const NoResults = styled.p`
   text-align: center;
-  padding: 40px;
-  font-size: 18px;
+  padding: 40px 20px;
+  font-size: clamp(14px, 3.5vw, 18px);
   color: #666;
+
+  @media (max-width: 480px) {
+    padding: 30px 15px;
+  }
 `;
 
 const BookSearch: React.FC = () => {

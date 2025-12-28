@@ -233,22 +233,42 @@ const Container = styled.div`
   max-width: 1400px;
   margin: 0 auto;
   padding: 20px;
+
+  @media (max-width: 768px) {
+    padding: 15px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px;
+  }
 `;
 
 const Header = styled.header`
   text-align: center;
   margin-bottom: 40px;
+
+  @media (max-width: 480px) {
+    margin-bottom: 25px;
+  }
 `;
 
 const Title = styled.h1`
-  font-size: 2.5rem;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
   color: #333;
   margin-bottom: 10px;
   font-weight: 800;
+
+  @media (max-width: 480px) {
+    margin-bottom: 8px;
+  }
 `;
 
 const Subtitle = styled.p`
-  font-size: 1.1rem;
+  font-size: clamp(0.875rem, 3vw, 1.1rem);
   color: #666;
 `;
 
@@ -258,6 +278,21 @@ const SearchSection = styled.div`
   border-radius: 16px;
   margin-bottom: 30px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+  @media (max-width: 768px) {
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 12px;
+  }
 `;
 
 const SearchForm = styled.form`
@@ -268,6 +303,11 @@ const SearchForm = styled.form`
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  @media (max-width: 480px) {
+    gap: 12px;
   }
 `;
 
@@ -275,12 +315,16 @@ const InputGroup = styled.div`
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  @media (max-width: 480px) {
+    gap: 6px;
+  }
 `;
 
 const Label = styled.label`
   color: #ffffff;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: clamp(0.9rem, 3vw, 1.1rem);
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 2px rgba(0, 0, 0, 0.8);
   letter-spacing: 0.5px;
 `;
@@ -295,6 +339,7 @@ const Input = styled.input`
   background-color: #ffffff;
   color: #1a1a1a;
   font-weight: 500;
+  min-width: 0;
 
   &:focus {
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
@@ -302,6 +347,16 @@ const Input = styled.input`
 
   &::placeholder {
     color: #999;
+  }
+
+  @media (max-width: 480px) {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px;
+    font-size: 13px;
   }
 `;
 
@@ -316,6 +371,7 @@ const Select = styled.select`
   color: #333;
   font-weight: 500;
   transition: box-shadow 0.3s;
+  min-width: 0;
 
   &:focus {
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
@@ -326,6 +382,16 @@ const Select = styled.select`
     background: white;
     font-weight: 500;
   }
+
+  @media (max-width: 480px) {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px;
+    font-size: 13px;
+  }
 `;
 
 const ButtonGroup = styled.div`
@@ -334,6 +400,7 @@ const ButtonGroup = styled.div`
 
   @media (max-width: 768px) {
     flex-direction: column;
+    gap: 8px;
   }
 `;
 
@@ -347,6 +414,8 @@ const SearchButton = styled.button`
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
+  white-space: nowrap;
+  min-height: 44px;
 
   &:hover {
     background: #45a049;
@@ -357,26 +426,57 @@ const SearchButton = styled.button`
   &:active {
     transform: translateY(0);
   }
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
 `;
 
 const ResetButton = styled.button`
   padding: 12px 30px;
   background: rgba(255, 255, 255, 0.2);
   color: white;
-  border: 2px solid white;
+  border: 2px solid rgba(255, 255, 255, 0.5);
   border-radius: 8px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+  min-height: 44px;
 
   &:hover {
     background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.8);
     transform: translateY(-2px);
   }
 
   &:active {
     transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px 15px;
   }
 `;
 
@@ -387,6 +487,18 @@ const ErrorMessage = styled.div`
   border-radius: 12px;
   color: #c62828;
   margin-bottom: 20px;
+  word-wrap: break-word;
+  font-size: 14px;
+
+  @media (max-width: 480px) {
+    padding: 15px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 12px;
+  }
 `;
 
 const LoadingContainer = styled.div`
@@ -396,6 +508,11 @@ const LoadingContainer = styled.div`
   justify-content: center;
   padding: 80px 20px;
   gap: 20px;
+
+  @media (max-width: 480px) {
+    padding: 60px 15px;
+    gap: 15px;
+  }
 `;
 
 const Spinner = styled.div`
@@ -414,10 +531,16 @@ const Spinner = styled.div`
       transform: rotate(360deg);
     }
   }
+
+  @media (max-width: 480px) {
+    width: 50px;
+    height: 50px;
+    border-width: 4px;
+  }
 `;
 
 const LoadingText = styled.p`
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 3vw, 1.2rem);
   color: #666;
   font-weight: 500;
 `;
@@ -430,20 +553,28 @@ const InfoBar = styled.div`
   background: #f5f5f5;
   border-radius: 10px;
   margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 10px;
 
-  @media (max-width: 768px) {
+  @media (max-width: 480px) {
     flex-direction: column;
-    gap: 10px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    gap: 8px;
   }
 `;
 
 const InfoText = styled.span`
   color: #666;
-  font-size: 0.95rem;
+  font-size: clamp(0.8rem, 2.5vw, 0.95rem);
 
   strong {
     color: #667eea;
     font-weight: 700;
+  }
+
+  @media (max-width: 480px) {
+    text-align: center;
   }
 `;
 
@@ -452,6 +583,18 @@ const CharactersGrid = styled.div`
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 24px;
   margin-bottom: 40px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
 `;
 
 const CharacterCard = styled.div`
@@ -465,6 +608,10 @@ const CharacterCard = styled.div`
     transform: translateY(-8px);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
   }
+
+  @media (max-width: 480px) {
+    border-radius: 12px;
+  }
 `;
 
 const CharacterImage = styled.img`
@@ -472,17 +619,38 @@ const CharacterImage = styled.img`
   height: 250px;
   object-fit: cover;
   display: block;
+
+  @media (max-width: 480px) {
+    height: 200px;
+  }
+
+  @media (max-width: 400px) {
+    height: 180px;
+  }
 `;
 
 const CharacterInfo = styled.div`
   padding: 20px;
+
+  @media (max-width: 480px) {
+    padding: 15px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 12px;
+  }
 `;
 
 const CharacterName = styled.h3`
-  font-size: 1.5rem;
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
   color: #333;
   margin-bottom: 15px;
   font-weight: 700;
+  word-wrap: break-word;
+
+  @media (max-width: 480px) {
+    margin-bottom: 12px;
+  }
 `;
 
 const CharacterDetail = styled.div`
@@ -490,31 +658,48 @@ const CharacterDetail = styled.div`
   justify-content: space-between;
   padding: 8px 0;
   border-bottom: 1px solid #f0f0f0;
+  gap: 10px;
+
+  @media (max-width: 400px) {
+    padding: 6px 0;
+  }
 `;
 
 const DetailLabel = styled.span`
   color: #999;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+  flex-shrink: 0;
 `;
 
 const DetailValue = styled.span`
   color: #333;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+  text-align: right;
+  word-wrap: break-word;
 `;
 
 const EpisodesSection = styled.div`
   margin-top: 20px;
   padding-top: 15px;
   border-top: 2px solid #f0f0f0;
+
+  @media (max-width: 480px) {
+    margin-top: 15px;
+    padding-top: 12px;
+  }
 `;
 
 const EpisodesTitle = styled.h4`
-  font-size: 1rem;
+  font-size: clamp(0.9rem, 3vw, 1rem);
   color: #667eea;
   margin-bottom: 12px;
   font-weight: 700;
+
+  @media (max-width: 480px) {
+    margin-bottom: 10px;
+  }
 `;
 
 const EpisodesList = styled.div`
@@ -556,6 +741,12 @@ const Pagination = styled.div`
   align-items: center;
   gap: 20px;
   margin-top: 40px;
+  flex-wrap: wrap;
+
+  @media (max-width: 480px) {
+    gap: 12px;
+    margin-top: 25px;
+  }
 `;
 
 const PaginationButton = styled.button`
@@ -568,6 +759,8 @@ const PaginationButton = styled.button`
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
+  white-space: nowrap;
+  min-height: 44px;
 
   &:hover:not(:disabled) {
     transform: translateY(-2px);
@@ -579,33 +772,60 @@ const PaginationButton = styled.button`
     cursor: not-allowed;
     transform: none;
   }
+
+  @media (max-width: 480px) {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 400px) {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
 `;
 
 const PageInfo = styled.span`
-  font-size: 1rem;
+  font-size: clamp(0.875rem, 3vw, 1rem);
   color: #666;
   font-weight: 600;
+  padding: 8px 16px;
+  background: #f5f5f5;
+  border-radius: 8px;
+
+  @media (max-width: 480px) {
+    padding: 6px 12px;
+  }
 `;
 
 const NoResults = styled.div`
   text-align: center;
   padding: 80px 20px;
+
+  @media (max-width: 480px) {
+    padding: 60px 15px;
+  }
 `;
 
 const NoResultsIcon = styled.div`
-  font-size: 4rem;
+  font-size: clamp(2.5rem, 10vw, 4rem);
   margin-bottom: 20px;
+
+  @media (max-width: 480px) {
+    margin-bottom: 15px;
+  }
 `;
 
 const NoResultsText = styled.h3`
-  font-size: 1.5rem;
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
   color: #333;
   margin-bottom: 10px;
+  word-wrap: break-word;
 `;
 
 const NoResultsSubtext = styled.p`
-  font-size: 1rem;
+  font-size: clamp(0.875rem, 3vw, 1rem);
   color: #999;
+  word-wrap: break-word;
 `;
 
 export default RickAndMortyApi;

@@ -14,10 +14,13 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>📚 React + TypeScript + Apollo Client + Redux Toolkit</h1>
+        <h1>
+          React + TypeScript + Apollo Client + Redux Toolkit + Axios + Styled
+          Components + Apollo Subscriptions
+        </h1>
         <p>
-          Demonstrating REST API integration with Apollo Client and Axios
-          Context
+          Demonstrating REST API integration with Apollo Client, Apollo
+          Subscriptions, and Axios Context
         </p>
       </header>
 
